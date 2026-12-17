@@ -3,7 +3,7 @@
 - **Mã đề:** 09
 - **Họ tên:** Nguyễn Đức Huy
 - **Lớp:** CNTT5
-- **Link repository:** 
+- **Link repository:** https://github.com/huydaobang098-prog/HCM_CNTT5_CTDL-GT_H01.git
 - **Hệ điều hành (Windows/macOS):** windows
 - **Phiên bản Python (gõ `python --version`):** 3.15
 
