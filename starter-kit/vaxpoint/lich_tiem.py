@@ -26,6 +26,9 @@ class ArrayStack:
     def size(self):
         return len(self._items)
 
+    def clear(self):
+        return self._items.clear()
+
 
 class LichTiem:
     def __init__(self):
@@ -38,24 +41,60 @@ class LichTiem:
         Dòng HOAN_THIEN bên dưới thuộc Mục 4.4: xoá hết các thao tác đang chờ làm lại."""
         self.ds_tiem.append(ma_tiem)
         self._lich_su.push(("dat", ma_tiem))
-        # HOAN_THIEN (Mục 4.4)
+        self._lam_lai.clear()
+
 
     def huy_tiem(self, ma_tiem):
         """Huỷ lần xuất hiện đầu tiên của ma_tiem, ghi ("huy", ma_tiem, vi_tri), trả True.
         Không có thì trả False, không ghi gì.
         Mục 4.4: huỷ thành công thì xoá hết các thao tác đang chờ làm lại."""
-        # HOAN_THIEN
-        pass
+        if ma_tiem in self.ds_tiem:
+            vi_tri = self.ds_tiem.index(ma_tiem)
+            self.ds_tiem.pop(vi_tri)
+            self._lich_su.push(("huy", ma_tiem, vi_tri))
+            self._lam_lai.clear()
+            return True
+        return False
 
     def hoan_tac(self):
         """Bỏ thao tác gần nhất, đưa danh sách về trạng thái trước thao tác đó, trả về mã tiêm chủng.
         Không có thao tác nào thì trả None.
         Mục 4.4: đẩy bộ thao tác vừa bỏ vào _lam_lai."""
-        # HOAN_THIEN
-        pass
+        if self._lich_su.is_empty():
+            return None
+
+        thao_tac = self._lich_su.pop
+        ma_tiem = thao_tac[1]
+
+        if thao_tac[0] == "dat":
+            self.ds_tiem.pop()
+        
+        elif thao_tac[0] == "huy":
+            _,vi_tri,ma_tiem = thao_tac
+            self.ds_tiem.insert(vi_tri,ma_tiem)
+        
+        self._lam_lai.push(thao_tac)
+        
+        return ma_tiem
+
+        
 
     def lam_lai(self):
         """Mục 4.4. Làm lại thao tác ở đỉnh _lam_lai trực tiếp trên ds_tiem (không gọi dat_tiem, huy_tiem),
         đẩy chính bộ đó vào _lich_su một lần, trả về mã tiêm chủng. _lam_lai rỗng thì trả None."""
-        # HOAN_THIEN
-        pass
+        if self._lich_su.is_empty():
+            return None
+
+        thao_tac = self._lich_su.pop
+        ma_tiem = thao_tac[1]
+
+        if thao_tac[0] == "dat":
+            self.ds_tiem.append(ma_tiem)
+        
+        elif thao_tac[0] == "huy":
+            _,vi_tri,ma_tiem = thao_tac
+            self.ds_tiem.pop(vi_tri)
+        
+        self._lich_su.push(thao_tac)
+
+        return ma_tiem

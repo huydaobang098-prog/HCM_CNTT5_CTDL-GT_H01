@@ -1,42 +1,42 @@
 # BÀI LÀM PHA 1 – HACKATHON 01
 
 - **Mã đề:** 09
-- **Họ tên:**
-- **Lớp:**
-- **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
-- **Phiên bản Python (gõ `python --version`):**
+- **Họ tên:** Nguyễn Đức Huy
+- **Lớp:** CNTT5
+- **Link repository:** 
+- **Hệ điều hành (Windows/macOS):** windows
+- **Phiên bản Python (gõ `python --version`):** 3.15
 
 ## 4.1. Phân tích độ phức tạp
 
 | Hàm | Độ phức tạp thời gian (xấu nhất) | Lý do (một câu) |
 |---|---|---|
-| tim_khach_tiem | | |
-| loc_trung | | |
-| goi_het | | |
+| tim_khach_tiem | O(n) | vì tên khách hàng có thể đứng ở cuối danh sách hoặc vị trí xa với đầu danh sách nên lúc cần tìm kiếm là tìm kiếm từ đầu đến cuối.|
+| loc_trung | O(n)| vì cần phải đọc từ đầu đến cuối danh sách mới có thể lọc được những mã tiêm chủng và loại bỏ những mã bị trừng lặp |
+| goi_het | O(1) | vì duyệt đầu danh sách đến cuối danh sách và không cần tìm kiếm những vị trsi mà nằm ở đầu sanh sách có sẵn và gọi ra.|
 
 ## 4.2. Hàng khách tiêm chờ tiêm
 
 > Chấm trực tiếp trên file vaxpoint/hang_doi.py. Đánh dấu `[x]` vào các mục đã làm để tự kiểm tra.
 
-- [ ] enqueue
-- [ ] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối cùng)
-- [ ] size
+- [ `[x]`] enqueue
+- [ `[x]`] dequeue (gồm trường hợp hàng rỗng và lấy phần tử cuối cùng)
+- [ `[x]`] size
 
 ## 4.3. Lịch tiêm có nút Hoàn tác
 
 > Chấm trực tiếp trên file vaxpoint/lich_tiem.py.
 
-- [ ] huy_tiem
-- [ ] hoan_tac
+- [ `[x]`] huy_tiem
+- [ `[x]`] hoan_tac
 
 ## 4.4. Nút Làm lại
 
 > Chấm trực tiếp trên file vaxpoint/lich_tiem.py.
 
-- [ ] hoan_tac đẩy thao tác vào _lam_lai
-- [ ] lam_lai
-- [ ] dat_tiem, huy_tiem xoá hết các thao tác chờ làm lại
+- [ `[x]`] hoan_tac đẩy thao tác vào _lam_lai
+- [ `[x]`] lam_lai
+- [ `[x]`] dat_tiem, huy_tiem xoá hết các thao tác chờ làm lại
 
 ## 4.5. Đệ quy
 
@@ -45,17 +45,17 @@
 ### b) Mã làm hàm la_doi_xung lỗi
 
 ```text
-(Ghi mã đã thử vào đây – xoá dòng này)
+"1221"
 
 ```
 
 ### b) Tên lỗi Python báo
 
 ```text
-(Dán dòng lỗi cuối cùng vào đây – xoá dòng này)
+IndexError: string index out of range
 
 ```
 
 ### b) Nguyên nhân
 
-(Viết 1-2 câu – xoá dòng này)
+python không đọc được ma[0] là gì nên xin ra lỗi index, 

@@ -4,9 +4,11 @@
 def tong_lieu(ds_lieu):
     """Tổng số liều trong list ds_lieu, tính bằng đệ quy.
     Ví dụ: tong_lieu([2, 3, 1]) trả 6; tong_lieu([]) trả 0."""
-    # HOAN_THIEN
-    pass
+    sum_total = 0
+    for value in ds_lieu:
+        sum_total += value
 
+    return sum_total
 
 def la_doi_xung(ma):
     """Mã quà tặng đối xứng: đọc xuôi và đọc ngược giống nhau thì trả True, ngược lại trả False.
@@ -17,3 +19,5 @@ def la_doi_xung(ma):
     if ma[0] != ma[-1]:
         return False
     return la_doi_xung(ma[1:-1])
+
+print(la_doi_xung("123321"))

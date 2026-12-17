@@ -37,7 +37,7 @@ class LinkedQueue:
         return ket_qua
 
     def enqueue(self, value):
-        """Thêm value vào cuối hàng trong O(1)."""
+        """Thêm value vào cuối hàng trong O(1). `[x]` """
         new_node = Node(value)
 
         if self.head is None:
@@ -51,7 +51,7 @@ class LinkedQueue:
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
-        (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
+        (gọi self.peek() hoặc chép dòng raise trong peek() đều được). `[x]` """ 
         if self.head is None:
             raise IndexError("hàng đợi rỗng")
 
@@ -67,12 +67,20 @@ class LinkedQueue:
         return value
 
     def size(self):
-        """Trả về số phần tử trong hàng, O(1)."""
-        # HOAN_THIEN
-        pass
-
+        """Trả về số phần tử trong hàng, O(1). `[x]` """
+        return self._size
+    
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Khách tiêm có mã tiêm chủng value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        if self.head is None:
+            return False
+
+        if self.head.value == value:
+            self.head = self.head.next
+            self._size -= 1
+            if self.head is None:
+                self.tail = None
+            return True
+
+        
