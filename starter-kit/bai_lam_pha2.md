@@ -5,7 +5,7 @@
 - **Lớp:** CNTT5
 - **Link repository:** https://github.com/huydaobang098-prog/HCM_CNTT5_CTDL-GT_H01.git
 - **Công cụ AI đã dùng (ChatGPT/Claude/Gemini):** ChatGPT
-- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:** https://chatgpt.com/c/6b234c96-af84-83ec-9337-5b8719891a1f
+- **Link trò chuyện (Share), mỗi cuộc trò chuyện một dòng:** https://chatgpt.com/share/6b234f43-fa2c-83ec-8a9f-d685dab2c11a
 
 ## 4.6. Khách tiêm rời hàng chờ
 
@@ -21,7 +21,6 @@
 
 ```text
 2 passed
-
 ```
 
 ## 4.8. Kiểm chứng và phân tích
